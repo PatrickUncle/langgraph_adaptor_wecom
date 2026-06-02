@@ -1,0 +1,72 @@
+{
+  "name": "langgraph-plugin-wecom",
+  "version": "1.0.0",
+  "description": "LangGraph adaptor plugin for Enterprise WeChat (WeCom) AI Bot / Agent API / Webhook integration",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/**/*.ts",
+    "src/types/*.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.48",
+    "@langchain/langgraph": "^1.3.3",
+    "@langchain/openai": "^1.4.7",
+    "@wecom/aibot-node-sdk": "^1.0.6"
+  },
+  "optionalDependencies": {
+    "undici": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "esbuild": "^0.28.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "langgraph",
+    "wecom",
+    "enterprise-wechat",
+    "ai-bot",
+    "wework",
+    "agent-api",
+    "webhook",
+    "plugin",
+    "adaptor",
+    "deepseek",
+    "react-agent",
+    "wechat"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PatrickUncle/langgraph_adaptor_wecom.git"
+  },
+  "homepage": "https://github.com/PatrickUncle/langgraph_adaptor_wecom#readme",
+  "bugs": {
+    "url": "https://github.com/PatrickUncle/langgraph_adaptor_wecom/issues"
+  },
+  "author": "PatrickUncle",
+  "license": "MIT"
+}
